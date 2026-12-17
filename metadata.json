@@ -1,0 +1,6 @@
+{
+  "name": "Mini Monster Expedition",
+  "description": "Climb the Spire of Trials with Fire, Water, Earth, Wind, and Lightning companions in an illustrated 2D fantasy monster-taming RPG.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

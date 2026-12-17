@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Cinzel', Georgia, serif;
+    --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #0b0814;
+    color: #f3ead6;
+    font-family: var(--font-body);
+    overscroll-behavior: none;
+    touch-action: manipulation;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.pixel-img {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Subtle RPG frame styling without generic SaaS neon */
+.rpg-panel {
+  background: linear-gradient(180deg, rgba(25, 19, 38, 0.97) 0%, rgba(16, 12, 26, 0.98) 100%);
+  border: 1px solid rgba(212, 168, 79, 0.42);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 232, 179, 0.14);
+}
+
+.rpg-subpanel {
+  background: rgba(13, 10, 22, 0.72);
+  border: 1px solid rgba(212, 168, 79, 0.22);
+}
+
+.rpg-btn-primary {
+  background: linear-gradient(180deg, #e2b85b 0%, #b8872f 100%);
+  color: #160e04;
+  border: 1px solid #f7dc94;
+  box-shadow: 0 4px 14px rgba(212, 168, 79, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), filter 140ms ease;
+}
+
+.rpg-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.07);
+  transform: translateY(-1px);
+}
+
+.rpg-btn-primary:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.rpg-btn-secondary {
+  background: rgba(31, 24, 48, 0.9);
+  color: #f3ead6;
+  border: 1px solid rgba(212, 168, 79, 0.35);
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), border-color 140ms ease, background-color 140ms ease;
+}
+
+.rpg-btn-secondary:hover:not(:disabled) {
+  border-color: rgba(247, 220, 148, 0.72);
+  background: rgba(45, 35, 68, 0.95);
+  transform: translateY(-1px);
+}
+
+.rpg-btn-secondary:disabled,
+.rpg-btn-primary:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+@keyframes tut-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 2px rgba(247, 214, 102, 0.85), 0 0 18px rgba(247, 214, 102, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 3px rgba(255, 232, 150, 1), 0 0 26px rgba(247, 214, 102, 0.75);
+  }
+}
+
+.tut-highlight {
+  animation: tut-pulse 1.3s ease-in-out infinite;
+  position: relative;
+  z-index: 20;
+}
+
+.xp-fill-anim {
+  background: linear-gradient(90deg, #d89b28 0%, #f5cb5c 50%, #ffe694 100%);
+}
+
+/* Custom subtle scrollbars inside RPG modals */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(12, 9, 20, 0.6);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 168, 79, 0.35);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 168, 79, 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tut-highlight,
+  .xp-fill-anim {
+    animation: none !important;
+  }
+}
